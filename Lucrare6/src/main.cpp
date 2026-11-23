@@ -22,7 +22,7 @@ static void trimiteRaii(bool eroare) {
 int main() {
     std::cout << std::unitbuf;
 
-    std::cout << "===== Item 13: obiecte care gestioneaza resurse =====\n";
+    std::cout << "obiecte care gestioneaza resurse\n";
 
     std::cout << "\n1. delete manual\n";
     std::cout << "-- trimiteManual(false);\n";
@@ -59,7 +59,7 @@ int main() {
         std::cout << "-- sfarsit bloc\n";
     }
 
-    std::cout << "\n===== Item 14: copierea in clasele care gestioneaza resurse =====\n";
+    std::cout << "\ncopierea in clasele care gestioneaza resurse\n";
 
     Sala sala{"Sala 101"};
 

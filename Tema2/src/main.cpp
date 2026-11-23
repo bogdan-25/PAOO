@@ -28,7 +28,7 @@ static void demoRaft() {
 int main() {
     std::cout << std::unitbuf;
 
-    std::cout << "===== Item 4: initializare inainte de folosire =====\n";
+    std::cout << "initializare inainte de folosire\n";
 
     std::cout << "\n1. Lista de initializare vs atribuire in corp\n";
     {
@@ -47,7 +47,7 @@ int main() {
     catalog().adauga("Baltagul");
     std::cout << "Carti in catalog: " << catalog().numarCarti() << " (asteptat 2)\n";
 
-    std::cout << "\n===== Item 5: functii scrise si apelate de compilator =====\n";
+    std::cout << "\nfunctii scrise si apelate de compilator\n";
 
     std::cout << "\n4. Exemplar (nicio functie speciala declarata)\n";
     {
@@ -79,7 +79,7 @@ int main() {
     alDoilea = primul;
 #endif
 
-    std::cout << "\n===== Item 6: interzicerea functiilor generate =====\n";
+    std::cout << "\ninterzicerea functiilor generate\n";
 
     std::cout << "\n6. Manuscris (= delete) si CarteRara (mosteneste Necopiabil)\n";
     Manuscris manuscris("Luceafarul, varianta din 1883");

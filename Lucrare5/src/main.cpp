@@ -5,7 +5,7 @@
 int main() {
     std::cout << std::unitbuf;
 
-    std::cout << "===== Item 10: operator= returneaza o referinta la *this =====\n";
+    std::cout << "operator= returneaza o referinta la *this\n";
 
     std::cout << "\n1. Tipuri built-in\n";
     int a, b, c;
@@ -36,7 +36,7 @@ int main() {
         std::cout << "-- sfarsit bloc\n";
     }
 
-    std::cout << "\n===== Item 11: atribuirea catre sine in operator= =====\n";
+    std::cout << "\natribuirea catre sine in operator=\n";
 
     std::cout << "\n4. Document: atribuire catre sine\n";
     {
@@ -52,7 +52,7 @@ int main() {
         std::cout << "-- sfarsit bloc\n";
     }
 
-    std::cout << "\n===== Item 12: copierea tuturor partilor unui obiect =====\n";
+    std::cout << "\ncopierea tuturor partilor unui obiect\n";
 
     std::cout << "\n5. FisierCriptat (mosteneste Fisier)\n";
     FisierCriptat parole("parole.txt", 42);
