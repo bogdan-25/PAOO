@@ -4,11 +4,11 @@
 
 namespace magazin {
 
-class IPlata {
+class IArticol {
 public:
-    virtual bool plateste(const Pret& suma) = 0;
+    virtual Pret pret() const = 0;
     virtual std::string nume() const = 0;
-    virtual ~IPlata() {}
+    virtual ~IArticol() {}
 };
 
 }

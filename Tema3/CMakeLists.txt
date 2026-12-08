@@ -11,20 +11,16 @@ endif()
 
 add_executable(${PROJECT_NAME}
     inc/tema3/pret.hpp
-    inc/tema3/articol.hpp
-    inc/tema3/cos.hpp
-    inc/tema3/iplata.hpp
-    inc/tema3/irambursabil.hpp
-    inc/tema3/metoda_plata.hpp
-    inc/tema3/card.hpp
-    inc/tema3/numerar.hpp
     inc/tema3/monede.hpp
+    inc/tema3/iarticol.hpp
+    inc/tema3/ireducibil.hpp
+    inc/tema3/produs.hpp
+    inc/tema3/vrac.hpp
+    inc/tema3/pachet.hpp
     src/pret.cpp
-    src/articol.cpp
-    src/cos.cpp
-    src/metoda_plata.cpp
-    src/card.cpp
-    src/numerar.cpp
     src/monede.cpp
+    src/produs.cpp
+    src/vrac.cpp
+    src/pachet.cpp
     src/main.cpp
 )

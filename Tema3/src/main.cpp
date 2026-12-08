@@ -1,12 +1,11 @@
 #include <tema3/pret.hpp>
-#include <tema3/articol.hpp>
-#include <tema3/cos.hpp>
-#include <tema3/iplata.hpp>
-#include <tema3/irambursabil.hpp>
-#include <tema3/metoda_plata.hpp>
-#include <tema3/card.hpp>
-#include <tema3/numerar.hpp>
 #include <tema3/monede.hpp>
+#include <tema3/iarticol.hpp>
+#include <tema3/ireducibil.hpp>
+#include <tema3/produs.hpp>
+#include <tema3/vrac.hpp>
+#include <tema3/pachet.hpp>
+#include <initializer_list>
 #include <iostream>
 #include <memory>
 #include <type_traits>
@@ -17,16 +16,12 @@ static const char* daNu(bool valoare) {
     return valoare ? "da" : "nu";
 }
 
-static magazin::Cos cumparaturiDeBaza() {
-    magazin::Cos cos;
-    cos += magazin::Articol{"Paine", magazin::Pret(4, 50)};
-    cos += magazin::Articol{"Lapte", magazin::Pret(7, 20)};
-    return cos;
+static magazin::Pachet pachetCafea() {
+    return magazin::Pachet("Cafea", {magazin::Pret(12, 0), magazin::Pret(3, 0)});
 }
 
-static void incaseaza(magazin::IPlata& plata, const magazin::Pret& suma) {
-    std::cout << "-- " << plata.nume() << ".plateste(" << suma << ")\n";
-    plata.plateste(suma);
+static void raport(const magazin::IArticol& articol) {
+    std::cout << "  " << articol.nume() << ": " << magazin::ro::formateaza(articol.pret()) << '\n';
 }
 
 int main() {
@@ -50,86 +45,92 @@ int main() {
               << ", paine == lapte: " << daNu(paine == lapte)
               << ", paine != lapte: " << daNu(paine != lapte) << '\n';
 
-    std::cout << "\n2. Cos: operator+=, operator[], operator<<\n";
+    std::cout << "\n2. Pachet: operator+=, operator[], operator<<\n";
     {
-        magazin::Cos cos;
-        (cos += magazin::Articol{"Paine", paine}) += magazin::Articol{"Lapte", lapte};
-        std::cout << "cos: " << cos << '\n';
-        std::cout << "cos[1] = " << cos[1] << '\n';
-        cos[1].pret = magazin::Pret(6, 90);
-        std::cout << "dupa cos[1].pret = 6.90 lei: " << cos << '\n';
+        magazin::Pachet micDejun("Mic dejun");
+        (micDejun += paine) += lapte;
+        std::cout << micDejun << '\n';
+        std::cout << "micDejun[1] = " << micDejun[1] << '\n';
+        micDejun[1] = magazin::Pret(6, 90);
+        std::cout << "dupa micDejun[1] = 6.90 lei: " << micDejun << '\n';
         std::cout << "-- sfarsit bloc\n";
     }
 
-    std::cout << "\n3. Cos: copy assignment\n";
+    std::cout << "\n3. Pachet: copy assignment\n";
     {
-        magazin::Cos cosAna = cumparaturiDeBaza();
-        magazin::Cos cosMihai;
-        std::cout << "-- cosMihai = cosAna;\n";
-        cosMihai = cosAna;
-        cosMihai += magazin::Articol{"Cafea", magazin::Pret(32, 0)};
-        std::cout << "cosAna:   " << cosAna << '\n';
-        std::cout << "cosMihai: " << cosMihai << '\n';
-        std::cout << "cosAna == cosMihai: " << daNu(cosAna == cosMihai) << '\n';
-        magazin::Cos cosIon;
-        std::cout << "-- cosIon = cosMihai = cosAna;\n";
-        cosIon = cosMihai = cosAna;
-        std::cout << "cosIon:   " << cosIon << '\n';
-        std::cout << "cosIon == cosAna: " << daNu(cosIon == cosAna) << '\n';
+        magazin::Pachet micDejun("Mic dejun", {paine, lapte});
+        magazin::Pachet pranz("Pranz");
+        std::cout << "-- pranz = micDejun;\n";
+        pranz = micDejun;
+        pranz += magazin::Pret(32, 0);
+        std::cout << "micDejun: " << micDejun << '\n';
+        std::cout << "pranz:    " << pranz << '\n';
+        std::cout << "micDejun == pranz: " << daNu(micDejun == pranz) << '\n';
+        magazin::Pachet cina("Cina");
+        std::cout << "-- cina = pranz = micDejun;\n";
+        cina = pranz = micDejun;
+        std::cout << "cina:     " << cina << '\n';
+        std::cout << "cina == micDejun: " << daNu(cina == micDejun) << '\n';
         std::cout << "-- sfarsit bloc\n";
     }
 
-    std::cout << "\n4. Cos: move assignment\n";
+    std::cout << "\n4. Pachet: move assignment\n";
     {
-        magazin::Cos cosAna = cumparaturiDeBaza();
-        magazin::Cos cosMihai;
-        std::cout << "-- cosMihai = std::move(cosAna);\n";
-        cosMihai = std::move(cosAna);
-        std::cout << "cosAna:   " << cosAna << '\n';
-        std::cout << "cosMihai: " << cosMihai << '\n';
-        std::cout << "-- cosAna = cumparaturiDeBaza();\n";
-        cosAna = cumparaturiDeBaza();
-        std::cout << "cosAna:   " << cosAna << '\n';
+        magazin::Pachet micDejun("Mic dejun", {paine, lapte});
+        magazin::Pachet pranz("Pranz", {magazin::Pret(25, 0)});
+        std::cout << "-- pranz = std::move(micDejun);\n";
+        pranz = std::move(micDejun);
+        std::cout << "micDejun: " << micDejun << '\n';
+        std::cout << "pranz:    " << pranz << '\n';
+        std::cout << "-- micDejun = pachetCafea();\n";
+        micDejun = pachetCafea();
+        std::cout << "micDejun: " << micDejun << '\n';
         std::cout << "-- sfarsit bloc\n";
     }
 
     std::cout << "\nmostenire, functii virtuale, pur virtuale, interfete\n";
 
-    std::cout << "\n5. Clase abstracte si polimorfism prin interfata IPlata\n";
-    std::cout << "IPlata abstracta: " << daNu(std::is_abstract<magazin::IPlata>::value)
-              << ", MetodaPlata abstracta: " << daNu(std::is_abstract<magazin::MetodaPlata>::value)
-              << ", Card abstracta: " << daNu(std::is_abstract<magazin::Card>::value) << '\n';
-    magazin::Card card("Ana", magazin::Pret(50, 0), magazin::Pret(20, 0));
-    magazin::Numerar numerar("Mihai", magazin::Pret(30, 0));
-    magazin::Pret dePlata(60, 0);
-    incaseaza(card, dePlata);
-    incaseaza(numerar, dePlata);
+    std::cout << "\n5. Interfete, clasa abstracta si polimorfism\n";
+    std::cout << "IArticol abstracta: " << daNu(std::is_abstract<magazin::IArticol>::value)
+              << ", Produs abstracta: " << daNu(std::is_abstract<magazin::Produs>::value)
+              << ", ProdusVrac abstracta: " << daNu(std::is_abstract<magazin::ProdusVrac>::value)
+              << ", Pachet abstracta: " << daNu(std::is_abstract<magazin::Pachet>::value) << '\n';
+    magazin::ProdusVrac cafea("Cafea boabe", magazin::Pret(80, 0), 250);
+    magazin::Pachet micDejun("Mic dejun", {paine, lapte});
+    magazin::IArticol* articol = &cafea;
+    std::cout << "IArticol* articol = &cafea;  articol->nume() = " << articol->nume() << '\n';
+    raport(cafea);
+    raport(micDejun);
 
-    std::cout << "\n6. afiseaza(): virtuala, suprascrisa doar in Card\n";
-    const magazin::MetodaPlata* metode[] = {&card, &numerar};
-    for (const magazin::MetodaPlata* metoda : metode) {
-        metoda->afiseaza();
+    std::cout << "\n6. afiseaza(): virtuala, cu implementare in Produs\n";
+    const magazin::Produs* produse[] = {&cafea, &micDejun};
+    for (const magazin::Produs* produs : produse) {
+        std::cout << "-- produs->afiseaza();   (" << produs->nume() << ")\n";
+        produs->afiseaza();
     }
 
-    std::cout << "\n7. Interfata IRambursabil\n";
-    magazin::IRambursabil* rambursabile[] = {&card, &numerar};
-    for (magazin::IRambursabil* rambursabil : rambursabile) {
-        rambursabil->ramburseaza(magazin::Pret(15, 0));
+    std::cout << "\n7. Interfata IReducibil: aplicaReducere(10)\n";
+    magazin::IReducibil* reducibile[] = {&cafea, &micDejun};
+    for (magazin::IReducibil* reducibil : reducibile) {
+        reducibil->aplicaReducere(10);
     }
+    raport(cafea);
+    raport(micDejun);
 
-    std::cout << "\n8. Destructor virtual: delete prin pointer la interfata\n";
+    std::cout << "\n8. Destructor virtual: vector<unique_ptr<IArticol>>\n";
     {
-        std::vector<std::unique_ptr<magazin::IPlata>> plati;
-        plati.push_back(std::make_unique<magazin::Card>("Ion", magazin::Pret(100, 0), magazin::Pret(0, 0)));
-        plati.push_back(std::make_unique<magazin::Numerar>("Maria", magazin::Pret(10, 0)));
-        for (const auto& plata : plati) {
-            incaseaza(*plata, magazin::Pret(25, 0));
+        std::vector<std::unique_ptr<magazin::IArticol>> cos;
+        cos.push_back(std::make_unique<magazin::ProdusVrac>("Nuci", magazin::Pret(60, 0), 500));
+        cos.push_back(std::make_unique<magazin::Pachet>(
+            "Gustare", std::initializer_list<magazin::Pret>{magazin::Pret(5, 0), magazin::Pret(3, 50)}));
+        for (const auto& element : cos) {
+            raport(*element);
         }
         std::cout << "-- sfarsit bloc\n";
     }
 
     std::cout << "\nnamespaces\n";
-    magazin::Pret pretCafea(32, 0);
+    magazin::Pret pretCafea = cafea.pret();
 
     std::cout << "\n9. Nume complet calificat\n";
     std::cout << "magazin::ro::formateaza(pretCafea) = " << magazin::ro::formateaza(pretCafea) << '\n';
